@@ -896,3 +896,27 @@ body{background:#fbf7f1;color:#30213c}
 }
 @media(max-width:390px){.bar{grid-template-columns:38px minmax(58px,auto) minmax(80px,1fr) auto!important;gap:4px!important}.hamburger{width:36px!important;height:36px!important;min-height:36px!important}.bar>.header-title{font-size:.69rem}.header-action{width:31px!important;height:31px!important;min-width:31px!important}.header-action.cart-action{width:33px!important;min-width:33px!important;height:33px!important}}
 @media(prefers-reduced-motion:reduce){.hanger-item{animation:none!important;will-change:auto!important}}
+/* V7.2 — mineral plum / warm porcelain */
+:root{--ink:#30283b;--purple:#685477;--accent:#92758c;--bg:#f8f6f2}
+body{background:#f8f6f2!important;color:#30283b}
+.rope-hero{padding:0!important;background:none!important;box-shadow:none!important;margin:14px 0 0!important}
+.rope-scene{height:420px!important;margin:0!important;border-radius:28px!important;background:radial-gradient(ellipse at 50% 35%,#fffdfa,#e9e3ed 100%)!important;border:1px solid #e5dce7!important}
+.rope-scene-head{padding:0 12px!important}
+.rope-scene-head b{font-size:1.15rem!important;color:#40334d!important}
+.rope-line{top:73px!important;left:2%!important;right:2%!important;height:43px!important;border:0!important;border-bottom:5px solid #9a8175!important;border-radius:0 0 50% 50%!important;transform:rotate(180deg)!important}
+.rope-line:before,.rope-line:after{display:none!important}
+.rope-items{gap:20px!important;padding-inline:max(12px,calc(50% - 74px))!important;scroll-padding-inline:0!important;scrollbar-width:none!important}
+.rope-items::-webkit-scrollbar{display:none!important}
+.hanger-item{animation:none!important;transform:none!important;padding-top:calc(137px - var(--lift,0px))!important}
+.hanger-hook{top:calc(95px - var(--lift,0px))!important}
+.hanger-clip{top:calc(117px - var(--lift,0px))!important}
+.hanger-card{transform:scale(var(--zoom,.94))!important;transform-origin:top center!important;transition:transform .12s linear!important;box-shadow:0 12px 28px #30283b20!important}
+.rope-bottom{justify-content:center!important;background:none!important;font-size:.7rem!important}
+.motion-banner{margin-top:16px!important;margin-bottom:28px!important;border-radius:24px!important}
+.banner-track{height:clamp(170px,30vw,340px)!important;min-height:0!important}
+.banner-slide{min-height:0!important}
+.banner-copy b{font-size:clamp(1.05rem,3vw,2rem)!important}
+.hamburger,.header-action.cart-action,.btn.hot,.auth-submit{background:#40334d!important}
+@media(max-width:900px){.rope-items{padding-inline:max(12px,calc(50% - 71px))!important}}
+@media(max-width:650px){.rope-hero{padding:0!important}.rope-scene{height:375px!important;border-radius:20px!important}.rope-items{gap:16px!important;padding-inline:max(10px,calc(50% - 62px))!important}.hanger-item{padding-top:calc(123px - var(--lift,0px))!important}.hanger-hook{top:calc(85px - var(--lift,0px))!important}.hanger-clip{top:calc(106px - var(--lift,0px))!important}.rope-line{top:62px!important;height:43px!important}.motion-banner{margin-top:12px!important}.rope-bottom{font-size:.62rem!important}}
+@media(prefers-reduced-motion:reduce){.hanger-card{transition:none!important}}
