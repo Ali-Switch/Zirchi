@@ -30,7 +30,7 @@ const save=()=>{store.set('cart',cart);store.set('fav',fav);store.set('seen',see
 const badges=()=>{
  const cartCount=cart.reduce((total,item)=>total+Math.max(0,Number(item.q)||0),0);
  const set=(selector,count,label)=>{
-  $(selector).forEach(el=>{
+  document.querySelectorAll(selector).forEach(el=>{
    el.textContent=count>99?'۹۹+':fa(count);
    el.hidden=count===0;
    el.setAttribute('aria-label',count?label+'، '+fa(count):label);
