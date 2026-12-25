@@ -27,7 +27,19 @@ const grid=(l,empty='محصولی پیدا نشد. فیلترها را کم کن
 const field=(n,l,o={})=>`<label class="${o.full?'full':''}">${l}<input name="${n}" type="${o.type||'text'}" value="${esc(o.value)}" ${o.req===false?'':'required'} ${o.attr||''}></label>`;
 const area=(n,l,v='',req='')=>`<label class="full">${l}<textarea name="${n}" rows="3" ${req}>${esc(v)}</textarea></label>`;
 const save=()=>{store.set('cart',cart);store.set('fav',fav);store.set('seen',seen);store.set('cmp',cmp);badges()};
-const badges=()=>{const n=cart.reduce((a,x)=>a+x.q,0);$$('[data-count=cart]').forEach(e=>{e.textContent=fa(n);e.hidden=!n});$$('[data-count=fav]').forEach(e=>{e.textContent=fa(fav.length);e.hidden=!fav.length})};
+const badges=()=>{
+ const cartCount=cart.reduce((total,item)=>total+Math.max(0,Number(item.q)||0),0);
+ const set=(selector,count,label)=>{
+  $(selector).forEach(el=>{
+   el.textContent=count>99?'۹۹+':fa(count);
+   el.hidden=count===0;
+   el.setAttribute('aria-label',count?label+'، '+fa(count):label);
+   el.setAttribute('title',count?label+'، '+fa(count):label);
+  });
+ };
+ set('[data-count=cart]',cartCount,'تعداد کالاهای سبد خرید');
+ set('[data-count=fav]',fav.length,'تعداد علاقه‌مندی‌ها');
+};
 const modal=h=>{$('#dbody').innerHTML=h;const d=$('#dlg');if(!d.open)d.showModal()};
 const view=h=>{$('#m').innerHTML=h};
 
