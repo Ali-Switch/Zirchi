@@ -5,7 +5,7 @@ html body{background:var(--p-bg);color:var(--p-ink);line-height:1.8}
 #m h2{font-weight:900;font-size:clamp(1.35rem,3.5vw,2rem);color:var(--p-ink)}
 #m .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:24px 16px}
 #m .card{position:relative;background:none;border:0;box-shadow:none;padding:0;min-width:0}
-#m .card .thumb{display:block;aspect-ratio:4/5;border-radius:120px 120px 16px 16px;overflow:hidden;background:color-mix(in srgb,var(--c) 22%,#fff)}
+#m .card .thumb{display:block;aspect-ratio:4/5;border-radius:120px 120px 16px 16px;overflow:hidden;background:#eee7f1}
 #m .card .thumb img,#m .card .thumb .art{width:100%;height:100%;object-fit:cover;transition:transform .4s}
 #m .card:hover .thumb img{transform:scale(1.04)}
 #m .card h3{font-size:.95rem;margin:10px 4px 2px}
@@ -38,3 +38,6 @@ input,select,textarea{border-radius:12px!important;font-family:inherit}
  .totop{bottom:84px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.buybar{display:none}
+@media(max-width:760px){.buybar{display:flex;align-items:center;justify-content:space-between;gap:12px;position:fixed;inset-inline:0;bottom:calc(60px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--p-line);padding:8px 14px;z-index:39}.buybar button{background:var(--p-coral);color:#fff;border:0;border-radius:12px;padding:11px 22px;font-family:inherit;font-weight:800}body:has(.buybar) .totop{display:none}body:has(.buybar) #ft{padding-bottom:70px}}
+.rope-hero .quick{display:none}
