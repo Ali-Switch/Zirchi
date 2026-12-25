@@ -81,7 +81,7 @@ function chrome(){
  menuDrawer.querySelector('.menu-close').onclick=()=>menuClose();
  menuDrawer.addEventListener('click',e=>{const link=e.target.closest('a');if(link)menuClose(false)});
  menuDrawer.querySelectorAll('.mega-group summary').forEach(summary=>summary.addEventListener('click',e=>{const current=summary.parentElement;menuDrawer.querySelectorAll('.mega-group[open]').forEach(group=>{if(group!==current)group.open=false})}));
- document.onkeydown=e=>{if(e.key==='Escape'&&document.body.classList.contains('menu-open'))menuClose()};
+ if(!window.__zirchiMenuKeyHandler){window.__zirchiMenuKeyHandler=e=>{if(e.key==='Escape'&&document.body.classList.contains('menu-open')){document.body.classList.remove('menu-open');document.querySelector('.mega-menu')?.setAttribute('aria-hidden','true');document.querySelector('.menu-scrim')?.setAttribute('aria-hidden','true')}};document.addEventListener('keydown',window.__zirchiMenuKeyHandler)}
  const q=$('#q'),s=$('#sug');
  q.oninput=()=>{const v=q.value.trim(),l=v?DB.products.filter(p=>(p.n+' '+cat(p.c).name).includes(v)).slice(0,6):[];s.hidden=!v;s.innerHTML=l.map(p=>`<a href="#/p/${p.i}"><span>${esc(p.n)}</span><b>${T(p.pr)}</b></a>`).join('')||'<a>چیزی پیدا نشد</a>'};
  q.onkeydown=e=>{if(e.key=='Enter'){s.hidden=true;filters.q=q.value.trim();location.hash==='#/shop'?route():location.hash='#/shop'}};
