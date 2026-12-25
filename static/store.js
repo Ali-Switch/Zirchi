@@ -33,24 +33,23 @@ const view=h=>{$('#m').innerHTML=h};
 
 function chrome(){
  $('#announce').textContent=S.announce;
- const genderMenu=(gender)=>{
-  const all=DB.cats, isGender=c=>gender==='men'?/مرد|آقا/.test(c.name):/زن|خانم|دختر/.test(c.name);
-  const shared=all.filter(c=>/جوراب|لباس زیر|زیرپوش|شورت|سوتین/.test(c.name));
-  let chosen=all.filter(isGender);
-  if(!chosen.length)chosen=shared;
-  const pool=[...new Map([...chosen,...shared].map(c=>[c.id,c])).values()];
-  const socks=pool.filter(c=>/جوراب/.test(c.name));
-  const underwear=pool.filter(c=>/لباس زیر|زیرپوش|شورت|سوتین/.test(c.name));
-  const used=new Set([...socks,...underwear].map(c=>c.id));
-  const other=pool.filter(c=>!used.has(c.id));
-  const group=(title,icon,items)=>items.length?`<div class="mega-family"><b>${title}</b>${items.map(c=>`<a href="#/c/${c.id}">${esc(c.name)} <i></i></a>`).join('')}</div>`:'';
-  return group('لباس زیر','♡',underwear)+group('جوراب','',socks)+group('سایر محصولات','◌',other);
- };
+ const categoryLink=c=>`<a class="mega-category-link" href="#/c/${c.id}" data-category-link>${esc(c.name)}<span aria-hidden="true">←</span></a>`;
+ const socks=DB.cats.filter(c=>/جوراب/.test(c.name));
+ const men=DB.cats.filter(c=>/مرد|آقا/.test(c.name));
+ const women=DB.cats.filter(c=>/زن|خانم|دختر/.test(c.name));
+ const under=DB.cats.filter(c=>/زیرپوش/.test(c.name));
+ const menCats=[...new Map([...men,...under].map(c=>[c.id,c])).values()];
+ const womenCats=[...new Map([...women,...under].map(c=>[c.id,c])).values()];
+ const other=DB.cats.filter(c=>!menCats.some(x=>x.id===c.id)&&!womenCats.some(x=>x.id===c.id)&&!socks.some(x=>x.id===c.id));
+ const menuGroup=(title,desc,items,open=false)=>`<details class="mega-group" ${open?'open':''}><summary><span class="mega-group-copy"><b>${title}</b><small>${desc}</small></span><span class="mega-chevron" aria-hidden="true"></span></summary><div class="mega-sub">${items.length?items.map(categoryLink).join(''):'<span class="mega-empty">فعلاً دسته‌ای ثبت نشده است.</span>'}</div></details>`;
+ // Remove any previous drawer instances before rebuilding the header. This prevents
+ // duplicate overlays and stale click handlers when the app re-renders its header.
+ document.querySelectorAll('.menu-scrim,.mega-menu').forEach(el=>el.remove());
  $('#hd').innerHTML=`<div class="w header-shell">
  <div class="bar">
   <button class="hamburger" type="button" data-menu-open aria-label="باز کردن منوی دسته‌بندی"><i></i><i></i><i></i></button>
-  <span class="header-title">فروشگاه</span>
-  <div class="search"><span class="search-mark">⌕</span><input id="q" type="search" placeholder="چی دوست داری پیدا کنی؟" aria-label="جستجو" autocomplete="off"><div class="sug" id="sug" hidden></div></div>
+  <a class="header-title" href="#/" aria-label="بازگشت به صفحه اصلی">زیرچی</a>
+  <div class="search"><span class="search-mark" aria-hidden="true">⌕</span><input id="q" type="search" placeholder="چی دوست داری پیدا کنی؟" aria-label="جستجو" autocomplete="off"><div class="sug" id="sug" hidden></div></div>
   <nav class="icons" aria-label="دسترسی سریع">
    <a class="header-action" href="#/track" aria-label="پیگیری سفارش"><svg viewBox="0 0 24 24"><path d="M3 7h11v11H3zM14 11h4l3 3v4h-7zM7 18a2 2 0 1 0 4 0m7 0a2 2 0 1 0 4 0"/></svg><span>پیگیری</span></a>
    <a class="header-action" href="#/account" aria-label="حساب کاربری"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-4 3-6 7-6s6.3 2 7 6"/></svg><span>حساب</span></a>
@@ -58,28 +57,31 @@ function chrome(){
    <a class="header-action cart-action" href="#/cart" aria-label="سبد خرید"><svg viewBox="0 0 24 24"><path d="M5.5 8.5h13l1.2 11H4.3l1.2-11Z"/><path d="M9 9V6.8a3 3 0 0 1 6 0V9"/></svg><span>سبد خرید</span><span class="badge" data-count="cart"></span></a>
   </nav>
  </div>
- <div class="category-nav-wrap"><span class="category-nav-label">کشف زیرچی</span><nav class="nav" aria-label="دسته‌بندی محصولات"><a class="nav-all" href="#/shop">همه محصولات</a>${DB.cats.slice(0,5).map(c=>`<a href="#/c/${c.id}">${esc(c.name)}</a>`).join('')}</nav><a class="nav-promo" href="#/shop">پیشنهادهای امروز <b></b></a></div>
+ <div class="category-nav-wrap"><span class="category-nav-label">دسته‌بندی</span><nav class="nav" aria-label="دسته‌بندی محصولات"><a class="nav-all" href="#/shop">همه محصولات</a>${DB.cats.slice(0,5).map(c=>`<a href="#/c/${c.id}">${esc(c.name)}</a>`).join('')}</nav><a class="nav-promo" href="#/shop">مشاهده محصولات <b></b></a></div>
  </div>
- <div class="menu-scrim" data-menu-close></div><aside class="mega-menu" aria-label="منوی دسته‌بندی">
-  <div class="mega-menu-head"><span class="menu-heading">دسته‌بندی‌ها</span><button type="button" class="menu-close" data-menu-close aria-label="بستن">×</button></div>
-  <div class="mega-menu-intro"><small>EXPLORE COLLECTIONS</small><h2>چی دنبالش می‌گردی؟</h2><p>دسته‌بندی موردنظرت را انتخاب کن.</p></div>
-  <a class="mega-all" href="#/shop">مشاهده همه محصولات <b></b></a>
+ <div class="menu-scrim" data-menu-close></div><aside class="mega-menu" aria-label="منوی دسته‌بندی" aria-hidden="true">
+  <div class="mega-menu-head"><span class="menu-heading">دسته‌بندی محصولات</span><button type="button" class="menu-close" data-menu-close aria-label="بستن منو">×</button></div>
+  <div class="mega-menu-intro"><small>دسته‌بندی‌های زیرچی</small><h2>چه چیزی نیاز داری؟</h2><p>گروه موردنظرت را انتخاب کن.</p></div>
+  <a class="mega-all" href="#/shop">مشاهده همه محصولات <b aria-hidden="true">←</b></a>
   <div class="mega-groups">
-   <details open><summary><span class="mega-icon"></span><span><b>مردانه</b><small>انتخاب‌های روزمره آقایان</small></span><i>⌄</i></summary><div class="mega-sub mega-hierarchy">${genderMenu('men')||`<a href="#/shop">همه محصولات مردانه <b></b></a>`}</div></details>
-   <details><summary><span class="mega-icon"></span><span><b>زنانه</b><small>راحتی و ظرافت در هر روز</small></span><i>⌄</i></summary><div class="mega-sub mega-hierarchy">${genderMenu('women')||`<a href="#/shop">همه محصولات زنانه <b></b></a>`}</div></details>
-   <details><summary><span class="mega-icon"></span><span><b>جوراب و اکسسوری</b><small>جزئیات کوچک، حس متفاوت</small></span><i>⌄</i></summary><div class="mega-sub">${DB.cats.filter(c=>/جوراب|اکسسوری|لوازم/.test(c.name)).map(c=>`<a href="#/c/${c.id}">${esc(c.name)} <b></b></a>`).join('')||DB.cats.filter(c=>!/مرد|آقا|زن|خانم|دختر/.test(c.name)).map(c=>`<a href="#/c/${c.id}">${esc(c.name)} <b></b></a>`).join('')}</div></details>
-   <details><summary><span class="mega-icon">♡</span><span><b>همه دسته‌بندی‌ها</b><small>تمام مجموعه‌های زیرچی</small></span><i>⌄</i></summary><div class="mega-sub">${DB.cats.map(c=>`<a href="#/c/${c.id}">${esc(c.name)} <b></b></a>`).join('')}</div></details>
+   ${menuGroup('مردانه','لباس زیر و پوشاک مردانه',menCats,true)}
+   ${menuGroup('زنانه','لباس زیر و پوشاک زنانه',womenCats)}
+   ${menuGroup('جوراب','مدل‌های روزمره و طرح‌دار',socks)}
+   ${other.length?menuGroup('سایر دسته‌ها','تمام محصولات دیگر',other):''}
+   ${menuGroup('همه دسته‌بندی‌ها','فهرست کامل محصولات',DB.cats)}
   </div>
   <div class="mega-menu-foot"><a href="#/account">حساب کاربری</a><a href="#/track">پیگیری سفارش</a><a href="#/contact">تماس با ما</a></div>
  </aside>`;
- const menuScrim=$('.menu-scrim'),menuDrawer=$('.mega-menu');
- document.body.append(menuScrim,menuDrawer);menuDrawer.setAttribute('aria-hidden','true');
- const menuOpen=()=>{document.body.classList.add('menu-open');menuDrawer.setAttribute('aria-hidden','false');const close=menuDrawer.querySelector('.menu-close');setTimeout(()=>close?.focus(),80)};
- const menuClose=()=>{document.body.classList.remove('menu-open');menuDrawer.setAttribute('aria-hidden','true');$('#hd').querySelector('[data-menu-open]')?.focus()};
- $('#hd').querySelector('[data-menu-open]').onclick=menuOpen;
- $$('.menu-scrim,.menu-close',document).forEach(x=>x.onclick=menuClose);
- document.addEventListener('keydown',e=>{if(e.key==='Escape')menuClose()});
- document.querySelectorAll('.mega-menu a').forEach(x=>x.addEventListener('click',menuClose));
+ const menuScrim=$('.menu-scrim'),menuDrawer=$('.mega-menu'),menuButton=$('#hd [data-menu-open]');
+ document.body.append(menuScrim,menuDrawer);
+ const menuOpen=()=>{document.body.classList.add('menu-open');menuDrawer.setAttribute('aria-hidden','false');menuScrim.setAttribute('aria-hidden','false');setTimeout(()=>menuDrawer.querySelector('.menu-close')?.focus(),60)};
+ const menuClose=(restore=true)=>{document.body.classList.remove('menu-open');menuDrawer.setAttribute('aria-hidden','true');menuScrim.setAttribute('aria-hidden','true');if(restore)menuButton?.focus()};
+ menuButton.onclick=menuOpen;
+ menuScrim.onclick=()=>menuClose();
+ menuDrawer.querySelector('.menu-close').onclick=()=>menuClose();
+ menuDrawer.addEventListener('click',e=>{const link=e.target.closest('a');if(link)menuClose(false)});
+ menuDrawer.querySelectorAll('.mega-group summary').forEach(summary=>summary.addEventListener('click',e=>{const current=summary.parentElement;menuDrawer.querySelectorAll('.mega-group[open]').forEach(group=>{if(group!==current)group.open=false})}));
+ document.onkeydown=e=>{if(e.key==='Escape'&&document.body.classList.contains('menu-open'))menuClose()};
  const q=$('#q'),s=$('#sug');
  q.oninput=()=>{const v=q.value.trim(),l=v?DB.products.filter(p=>(p.n+' '+cat(p.c).name).includes(v)).slice(0,6):[];s.hidden=!v;s.innerHTML=l.map(p=>`<a href="#/p/${p.i}"><span>${esc(p.n)}</span><b>${T(p.pr)}</b></a>`).join('')||'<a>چیزی پیدا نشد</a>'};
  q.onkeydown=e=>{if(e.key=='Enter'){s.hidden=true;filters.q=q.value.trim();location.hash==='#/shop'?route():location.hash='#/shop'}};
