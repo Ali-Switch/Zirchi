@@ -41,7 +41,3 @@ input,select,textarea{border-radius:12px!important;font-family:inherit}
 .buybar{display:none}
 @media(max-width:760px){.buybar{display:flex;align-items:center;justify-content:space-between;gap:12px;position:fixed;inset-inline:0;bottom:calc(60px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--p-line);padding:8px 14px;z-index:39}.buybar button{background:var(--p-coral);color:#fff;border:0;border-radius:12px;padding:11px 22px;font-family:inherit;font-weight:800}body:has(.buybar) .totop{display:none}body:has(.buybar) #ft{padding-bottom:70px}}
 .rope-hero .quick{display:none}
-
-/* Brand palette override: preserve core layout and component styles from store.css */
-:root{--ink:#30213c;--blue:#6b4a8c;--coral:#e9735f;--butter:#f1c979;--mint:#a6c5b7;--lilac:#d8c6e8;--paper:#faf7fb;--line:#ebe3ef;--p-ink:#30213c;--p-plum:#6b4a8c;--p-coral:#e9735f;--p-bg:#faf7fb;--p-card:#fff;--p-line:#ebe3ef}
-body{background:var(--paper);color:var(--ink)}

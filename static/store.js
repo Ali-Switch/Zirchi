@@ -302,8 +302,15 @@ document.addEventListener('submit',async e=>{const f=e.target,k=f.dataset.form;i
  try{const m=await forms[k](Object.fromEntries(new FormData(f)),f);if(m){toast(m);if(['news','waitlist','review','contact','password'].includes(k))f.reset()}}catch(x){toast(x.message)}finally{if(btn)btn.disabled=false}});
 
 async function boot(){
- try{DB=await api('/api/catalog')}catch(e){view(`<p class="w pad">${esc(e.message)}</p>`);return}
- S=DB.site;DB.products.forEach(p=>P[p.i]=p);cart=cart.filter(x=>P[x.i]);await me();chrome();
- addEventListener('hashchange',route);route();
+ try{
+  DB=await api('/api/catalog');
+  if(!DB||!DB.site||!Array.isArray(DB.products)||!Array.isArray(DB.cats))throw Error('اطلاعات فروشگاه ناقص یا نامعتبر است.');
+  S=DB.site;DB.products.forEach(p=>P[p.i]=p);cart=cart.filter(x=>P[x.i]);
+  await me();chrome();
+  addEventListener('hashchange',route);route();
+ }catch(e){
+  console.error('Zirchi startup failed:',e);
+  view(`<div class="w pad"><section class="panel"><h2>بارگذاری فروشگاه انجام نشد</h2><p>${esc(e?.message||'خطای نامشخص در راه‌اندازی فروشگاه')}</p><button class="btn hot" onclick="location.reload()">تلاش دوباره</button></section></div>`);
+ }
 }
 addEventListener('DOMContentLoaded',boot);
